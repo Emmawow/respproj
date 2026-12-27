@@ -18,3 +18,12 @@ document.addEventListener('submit', (event)=>{
     if (typeof actions[actionName] === 'function')
         {actions[actionName](form);}
 });
+
+/*Till knappen som kopierar IP-adressen*/
+const ipButton = document.querySelector(".server-card__text--adress");
+
+ipButton?.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(ipButton.dataset.ip);
+  ipButton.title = "Adress kopierad";
+  setTimeout(() => (ipButton.title = "Kopiera adress"), 2000);
+});
