@@ -1,22 +1,43 @@
+import { loadApplications, submitApplication } from "./modules/controller.js";
+import { EVENTS } from "./modules/events.js";
+import { renderForm } from "./modules/render.js";
+
+const applicationForm = document.querySelector("#application-form");
+
 /**
- * Detta sätt att kommentera ut är JSDoc, och måste användas i alla js moduler!!
- * Blocken hamnar precis ovanför modulen den förklarar
+ * En lista med vilka etiketter (submit-form) som
+ * hör ihop med funktioner (submitApplication)
  */
 const actions = {
-    'submit-form'(form){
-        const statusTarget = form.querySelector('[data-js-target="form-message"]');
-        if (statusTarget)
-            {statusTarget.textContent = 'Skickar intresseanmälan...';}
-    }
+  "submit-form": submitApplication,
+  "show-applications": loadApplications,
 };
 
-document.addEventListener('submit', (event)=>{
-    const form = event.target.closest('form[data-js-action]');
-    if (!form) return;
+/**
+ * Denna funktion körs när formulär skickas. Tar det
+ * nyaste formuläret, och finns inget så avslutar
+ * den processen.
+ * dataset.jsAction läser från submit-form (data-js-action)
+ * preventDefault stoppar omladdning av sidan.
+ * Sedan kör den submitApplication.
+ */
+document.addEventListener("submit", (event) => {
+  const form = event.target.closest("form[data-js-action]");
+  if (!form) return;
 
-    const actionName = form.dataset.jsAction;
-    if (typeof actions[actionName] === 'function')
-        {actions[actionName](form);}
+  const actionName = form.dataset.jsAction;
+  if (typeof actions[actionName] === "function") {
+    event.preventDefault();
+    actions[actionName](form);
+  }
+});
+
+/**
+ * Anropet från state och event när formuläret skickats
+ * Formuläret ritas om och blir blankt!
+ */
+document.addEventListener(EVENTS.FORM_CHANGED, (event) => {
+  renderForm(applicationForm, event.detail);
 });
 
 /*Till knappen som kopierar IP-adressen*/
