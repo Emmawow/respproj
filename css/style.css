@@ -330,6 +330,28 @@ h4 {
   line-height: 1.6;
   text-align: center;
 }
+.server-card__text--adress {
+  display: block; /*display: inline-block centrerade inte innehållet*/
+  margin: 1rem auto 0;
+  padding: 0.5rem 1rem;
+  font-family: minecraft-seven, sans-serif;
+  font-size: 1rem;
+  color: #f2d3ab;
+  background-color: #272744;
+  border: 2px solid #c69fa5;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.server-card__text--adress:hover,
+.server-card__text--adress:focus-visible {
+    background-color: #c69fa5;
+  color: #272744;
+  border: 1px solid #f2d3ab;
+  transform: translateY(
+    -3px
+  ); /*gör så att knappen flyttas upp lite när man håller musen över den*/
+}
+
 
 .page-title {
   font-size: 2.5rem;
