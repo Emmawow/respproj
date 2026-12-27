@@ -77,9 +77,9 @@ h4 {
   text-align: center;
 }
 
-.form-card__application{
+.form-card__application {
   display: grid;
-  gap: 0.10rem;
+  gap: 0.1rem;
   max-width: 600px;
   margin: 0 auto;
 }
@@ -87,7 +87,7 @@ h4 {
 .form-card__error {
 }
 
-.form-card__button{
+.form-card__button {
   margin-top: 0.5rem;
   padding: 0.85rem 1.25rem;
   font-family: minecraft-seven, sans-serif;
