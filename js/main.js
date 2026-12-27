@@ -27,3 +27,22 @@ ipButton?.addEventListener("click", async () => {
   ipButton.title = "Adress kopierad";
   setTimeout(() => (ipButton.title = "Kopiera adress"), 2000);
 });
+
+/*Markerar aktiv länk när man scrollar*/
+const links = document.querySelectorAll('.main-nav__link[href^="#"]');
+const targets = [...document.querySelectorAll("article[id]")];
+
+window.addEventListener(
+  "scroll",
+  () => {
+    const current = targets.findLast(
+      (el) => el.getBoundingClientRect().top <= 160
+    );
+    if (!current) return;
+
+    links.forEach((link) => {
+      const active = link.getAttribute("href") === `#${current.id}`;
+      link.classList.toggle("main-nav__link--active", active);
+    });
+  },
+);

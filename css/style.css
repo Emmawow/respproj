@@ -1,4 +1,10 @@
 /*drag 2*/
+html {
+  scroll-behavior: smooth;
+}
+article[id {
+  scroll-margin-top: 2rem;
+}]
 @font-face {
   font-family: minecraft-seven; /*Font gjord av Patrick Griffin*/
   src: url(MinecraftSeven.ttf);
@@ -230,7 +236,9 @@ h4 {
 }
 .main-nav__link--active {
   /*Modifier som visar vilken aktiv sida man är på*/
-  border: 5px solid lightblue;
+  background-color: #2d3052;
+  color: #f2d3ab;
+  border: 3px solid #f2d3ab;
 }
 .main-nav__link:hover,
 .main-nav__link:focus-visible {
